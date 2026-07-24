@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/layout/Nav.astro';
+import Footer from '../components/layout/Footer.astro';
+import { getSiteContent } from '../utils/content.ts';
+import { DEFAULT_LOCALE } from '../i18n/index.ts';
+
+const t = await getSiteContent(DEFAULT_LOCALE);
+
+const content = {
+  es: {
+    title: 'Política de cookies',
+    description: 'Información sobre el uso de cookies en Agencia Pulso.',
+    sections: [
+      {
+        heading: '¿Qué son las cookies?',
+        body: 'Las cookies son pequeños archivos de texto que los sitios web almacenan en tu dispositivo cuando los visitas. Permiten que el sitio recuerde tus preferencias y mejore tu experiencia de navegación.',
+      },
+      {
+        heading: 'Cookies que usamos',
+        body: 'Este sitio utiliza únicamente cookies analíticas de Google Analytics 4 (GA4) para entender cómo se usa la web: páginas visitadas, tiempo de sesión y origen del tráfico. No usamos cookies publicitarias ni vendemos datos a terceros.',
+      },
+      {
+        heading: 'Tu consentimiento',
+        body: 'Cuando visitas este sitio por primera vez, te pedimos tu consentimiento antes de activar cualquier cookie de analítica. Puedes aceptar o rechazar en el banner que aparece al entrar. Tu decisión se guarda en tu navegador y puedes cambiarla en cualquier momento borrando los datos de navegación.',
+      },
+      {
+        heading: 'Cómo desactivar las cookies',
+        body: 'Puedes configurar tu navegador para bloquear o eliminar cookies. Ten en cuenta que esto puede afectar al funcionamiento de algunos sitios web. Consulta la ayuda de tu navegador para más información.',
+      },
+      {
+        heading: 'Más información',
+        body: 'Para cualquier consulta sobre nuestra política de cookies, escríbenos a hola@agenciapulso.com.',
+      },
+    ],
+  },
+};
+
+const c = content.es;
+---
+
+<BaseLayout title={c.title} description={c.description}>
+  <Nav nav={t.nav} site={t.site} locale={DEFAULT_LOCALE} />
+  <main class="cookies-page">
+    <div class="cookies-inner">
+      <h1 class="cookies-h1">{c.title}</h1>
+      {c.sections.map(s => (
+        <div class="cookies-section">
+          <h2 class="cookies-h2">{s.heading}</h2>
+          <p class="cookies-body">{s.body}</p>
+        </div>
+      ))}
+      <a href="/" class="cookies-back">← Volver al inicio</a>
+    </div>
+  </main>
+  <Footer footer={t.footer} site={t.site} locale={DEFAULT_LOCALE} />
+</BaseLayout>
+
+<style is:global>
+  .cookies-page {
+    min-height: 100vh;
+    padding: 160px 48px 120px;
+  }
+  .cookies-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cookies-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.85;
+    letter-spacing: 0.01em;
+    color: #fff;
+    margin-bottom: 64px;
+  }
+  .cookies-section {
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cookies-section:last-of-type {
+    border-bottom: none;
+  }
+  .cookies-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.5vw, 32px);
+    letter-spacing: 0.02em;
+    color: var(--color-accent);
+    margin-bottom: 16px;
+  }
+  .cookies-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+  }
+  .cookies-back {
+    display: inline-block;
+    margin-top: 32px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    border-bottom: 1px solid rgba(245,255,64,0.3);
+    padding-bottom: 4px;
+    transition: border-color 0.2s;
+    text-decoration: none;
+  }
+  .cookies-back:hover { border-color: var(--color-accent); }
+  @media (max-width: 768px) {
+    .cookies-page { padding: 120px 24px 80px; }
+  }
+</style>

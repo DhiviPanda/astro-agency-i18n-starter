@@ -1,0 +1,139 @@
+---
+interface Project {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  year: string;
+}
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section class="projects" id="proyectos">
+  <div class="container">
+    <h2 class="section-label">Proyectos</h2>
+    <ul class="projects__list" role="list">
+      {projects.map((project, i) => (
+        <li class="projects__item">
+          <div class="projects__meta">
+            <span class="projects__num">0{i + 1}</span>
+            <span class="projects__category">{project.category}</span>
+            <span class="projects__year">{project.year}</span>
+          </div>
+          <div class="projects__content">
+            <h3 class="projects__title">{project.title}</h3>
+            <p class="projects__desc">{project.description}</p>
+          </div>
+          <div class="projects__image-wrap">
+            <img
+              src={project.image}
+              alt={project.title}
+              width="600"
+              height="400"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projects {
+    padding-block: 6rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .projects__list {
+    list-style: none;
+    padding: 0;
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .projects__item {
+    display: grid;
+    grid-template-columns: 120px 1fr 400px;
+    gap: 2rem;
+    align-items: center;
+    padding-block: 2.5rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: background 0.2s;
+  }
+
+  .projects__item:hover {
+    background: var(--color-surface);
+  }
+
+  .projects__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .projects__num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    letter-spacing: 0.1em;
+  }
+
+  .projects__category {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .projects__year {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .projects__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+
+  .projects__desc {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    font-size: 0.9375rem;
+    max-width: 480px;
+  }
+
+  .projects__image-wrap {
+    border-radius: 8px;
+    overflow: hidden;
+    aspect-ratio: 3/2;
+    background: var(--color-surface);
+  }
+
+  .projects__image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 900px) {
+    .projects__item {
+      grid-template-columns: 1fr;
+    }
+
+    .projects__image-wrap {
+      order: -1;
+    }
+  }
+</style>

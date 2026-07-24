@@ -1,0 +1,48 @@
+/* ============================================
+   AGENCIA PULSO — Global Styles
+   Culebra Lab · astro-agency-i18n-starter
+   ============================================ */
+
+:root {
+  --color-bg:      #000000;
+  --color-surface: #0a0a0a;
+  --color-border:  rgba(255,255,255,0.06);
+  --color-text:    #ffffff;
+  --color-muted:   rgba(255,255,255,0.35);
+  --color-accent:  #F5FF40;
+  --color-accent-hover: #eef030;
+
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --container-max: 1280px;
+  --container-pad: clamp(1.5rem, 5vw, 3rem);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+img, video { max-width: 100%; height: auto; display: block; }
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+::selection { background: var(--color-accent); color: #000; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

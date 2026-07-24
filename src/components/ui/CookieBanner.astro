@@ -1,0 +1,99 @@
+---
+// Textos por locale para el banner de cookies
+import { getLocaleFromUrl } from '../../i18n/index.ts';
+const locale = getLocaleFromUrl(Astro.url);
+
+const texts: Record<string, { title: string; body: string; accept: string; reject: string; policy: string }> = {
+  es: {
+    title: 'Cookies',
+    body: 'Usamos cookies de analítica (GA4) para entender cómo se usa la web. No vendemos tus datos.',
+    accept: 'Aceptar',
+    reject: 'Rechazar',
+    policy: 'Política de cookies',
+  },
+  en: {
+    title: 'Cookies',
+    body: 'We use analytics cookies (GA4) to understand how the site is used. We never sell your data.',
+    accept: 'Accept',
+    reject: 'Decline',
+    policy: 'Cookie policy',
+  },
+  fr: {
+    title: 'Cookies',
+    body: 'Nous utilisons des cookies analytiques (GA4) pour comprendre comment le site est utilisé. Nous ne vendons pas vos données.',
+    accept: 'Accepter',
+    reject: 'Refuser',
+    policy: 'Politique de cookies',
+  },
+};
+
+const t = texts[locale] ?? texts.es;
+const GA_ID = import.meta.env.PUBLIC_GA_ID ?? '';
+---
+
+<!-- Banner de cookies RGPD -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-label={t.title} aria-live="polite" hidden>
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <strong class="cookie-title">{t.title}</strong>
+      <p class="cookie-body">{t.body} <a href="/cookies" class="cookie-link">{t.policy}</a></p>
+    </div>
+    <div class="cookie-actions">
+      <button id="cookie-reject" class="btn-cookie btn-cookie--ghost">{t.reject}</button>
+      <button id="cookie-accept" class="btn-cookie btn-cookie--primary">{t.accept}</button>
+    </div>
+  </div>
+</div>
+
+<!-- GA4: solo se carga si hay consentimiento -->
+{GA_ID && (
+  <>
+    <script is:inline define:vars={{ GA_ID }}>
+      // GA4 con modo de consentimiento — por defecto denegado
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        wait_for_update: 500,
+      });
+      gtag('js', new Date());
+      gtag('config', GA_ID, { anonymize_ip: true });
+
+      // Activa GA4 si hay consentimiento previo guardado
+      if (localStorage.getItem('cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+      }
+    </script>
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+    ></script>
+  </>
+)}
+
+<script is:inline>
+  const banner = document.getElementById('cookie-banner');
+  const consent = localStorage.getItem('cookie_consent');
+
+  // Mostrar solo si no hay decisión previa
+  if (!consent) {
+    // Pequeño delay para no interferir con LCP
+    setTimeout(() => { banner.removeAttribute('hidden'); }, 1200);
+  }
+
+  document.getElementById('cookie-accept')?.addEventListener('click', () => {
+    localStorage.setItem('cookie_consent', 'accepted');
+    banner.setAttribute('hidden', '');
+    // Actualiza consentimiento GA4
+    if (typeof gtag !== 'undefined') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+    }
+  });
+
+  document.getElementById('cookie-reject')?.addEventListener('click', () => {
+    localStorage.setItem('cookie_consent', 'rejected');
+    banner.setAttribute('hidden', '');
+  });
+</script>

@@ -1,0 +1,45 @@
+---
+interface ServiceItem {
+  name: string;
+  tags: string[];
+}
+interface Props {
+  services: {
+    headline1: string;
+    headline2: string;
+    intro: string;
+    list: ServiceItem[];
+  };
+}
+const { services } = Astro.props;
+---
+
+<section class="services" id="servicios">
+  <div class="services-header reveal">
+    <h2>
+      {services.headline1}<br />
+      <em>{services.headline2}</em>
+    </h2>
+    <p class="services-intro">{services.intro}</p>
+  </div>
+  <div class="services-list">
+    {services.list.map((s, i) => (
+      <div class="service-row reveal" style={`transition-delay:${i * 0.08}s`}>
+        <span class="service-idx" aria-hidden="true">0{i + 1}</span>
+        <span class="service-name">{s.name}</span>
+        <div class="service-tags">
+          {s.tags.map(tag => <span class="tag">{tag}</span>)}
+        </div>
+        <span class="service-arrow" aria-hidden="true">→</span>
+      </div>
+    ))}
+  </div>
+</section>
+
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.services .reveal').forEach(el => obs.observe(el));
+</script>

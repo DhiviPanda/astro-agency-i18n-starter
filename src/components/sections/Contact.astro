@@ -1,0 +1,49 @@
+---
+interface Props {
+  contact: {
+    line1: string; line2: string; line3: string; line4: string;
+    intro: string; cta: string;
+    reply_time_label: string; reply_time: string;
+    location_label: string; location: string;
+  };
+  email: string;
+}
+const { contact, email } = Astro.props;
+---
+
+<section class="contact-section" id="contacto">
+  <div class="reveal">
+    <h2 class="contact-h2">
+      {contact.line1}<br />
+      {contact.line2}<br />
+      <span class="outline-dark">{contact.line3}</span><br />
+      {contact.line4}
+    </h2>
+  </div>
+  <div class="contact-right reveal" style="transition-delay:0.15s">
+    <p class="contact-intro">{contact.intro}</p>
+    <a href={`mailto:${email}`} class="contact-email">{email}</a>
+    <a href={`mailto:${email}`} class="btn-dark">
+      <span>{contact.cta}</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <div class="contact-meta">
+      <div class="contact-meta-item">
+        <label>{contact.reply_time_label}</label>
+        <span>{contact.reply_time}</span>
+      </div>
+      <div class="contact-meta-item">
+        <label>{contact.location_label}</label>
+        <span>{contact.location}</span>
+      </div>
+    </div>
+  </div>
+  <div class="contact-bg-text" aria-hidden="true">P</div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.contact-section .reveal').forEach(el => obs.observe(el));
+</script>

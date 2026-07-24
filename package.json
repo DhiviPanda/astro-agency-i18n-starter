@@ -1,0 +1,21 @@
+{
+  "name": "astro-agency-i18n-starter",
+  "version": "1.0.0",
+  "description": "Astro 7 + Tailwind v4 + WordPress headless i18n starter — Agencia Pulso. Culebra Lab.",
+  "author": "Cris Culebras — Culebra Lab <hola@darumaproducciones.es>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

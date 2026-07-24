@@ -1,0 +1,102 @@
+{
+  "site": {
+    "name": "Pulso Agency",
+    "tagline": "Marketing that moves brands",
+    "description": "Strategy, paid media, SEO and content for companies that want to grow for real. No empty promises. Measurable results.",
+    "email": "hello@agenciapulso.com",
+    "phone": "+34 910 000 000",
+    "address": "Madrid, Spain"
+  },
+  "nav": {
+    "services": "Services",
+    "results": "Results",
+    "about": "About",
+    "cta": "Let's start →"
+  },
+  "hero": {
+    "eyebrow": "Marketing agency — Madrid",
+    "line1": "YOUR BRAND",
+    "line2": "NEEDS TO",
+    "line3": "PULSE.",
+    "description": "Strategy, paid media, SEO and content for companies that want to <strong>grow for real.</strong> No empty promises. Measurable results.",
+    "cta": "See how we work"
+  },
+  "metrics": [
+    {
+      "label": "Average ROI — active clients",
+      "value": 340,
+      "suffix": "%",
+      "description": "Average return on investment across all active clients over the past year."
+    },
+    {
+      "label": "Brands boosted",
+      "value": 87,
+      "suffix": "+",
+      "description": "Companies that have trusted Pulso to grow. From startups to corporations."
+    },
+    {
+      "label": "Cost per lead reduction",
+      "value": 62,
+      "suffix": "%",
+      "description": "Average CPL reduction in paid media campaigns managed by our team."
+    },
+    {
+      "label": "Years taking the pulse",
+      "value": 8,
+      "suffix": "",
+      "description": "Eight years generating real results for real brands. Not one of smoke."
+    }
+  ],
+  "services": {
+    "headline1": "WHAT WE",
+    "headline2": "DO",
+    "intro": "We don't touch everything. We master what matters to make your brand grow.",
+    "list": [
+      {
+        "name": "BRAND STRATEGY",
+        "tags": ["Positioning", "Identity", "Copywriting"]
+      },
+      {
+        "name": "PAID MEDIA",
+        "tags": ["Google Ads", "Meta Ads", "LinkedIn"]
+      },
+      {
+        "name": "SEO & CONTENT",
+        "tags": ["Technical SEO", "Editorial", "Link building"]
+      },
+      {
+        "name": "ANALYTICS & DATA",
+        "tags": ["GA4", "Dashboards", "Attribution"]
+      },
+      {
+        "name": "EMAIL MARKETING",
+        "tags": ["Automation", "Segmentation", "A/B testing"]
+      }
+    ]
+  },
+  "manifesto": {
+    "muted1": "MARKETING IS NOT",
+    "muted2": "MAGIC.",
+    "accent": "DATA,",
+    "strong": "STRATEGY",
+    "muted3": "AND WORK.",
+    "body": "We've spent 8 years proving that results aren't luck. They're the product of understanding your business, your customer and your market better than anyone.",
+    "cta": "See case studies →"
+  },
+  "contact": {
+    "line1": "IS YOUR BRAND",
+    "line2": "READY TO",
+    "line3": "GROW?",
+    "line4": "",
+    "intro": "The first conversation is free and no-commitment. Tell us where you are and where you want to go.",
+    "cta": "Request a proposal",
+    "reply_time_label": "Response within",
+    "reply_time": "less than 24h",
+    "location_label": "Based in",
+    "location": "Madrid, Spain"
+  },
+  "footer": {
+    "legal": "made with obsession"
+  },
+  "ticker": ["Brand strategy", "Paid Media", "Technical SEO", "Email Marketing", "Analytics & data", "Social media", "Content"]
+}

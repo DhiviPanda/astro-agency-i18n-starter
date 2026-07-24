@@ -1,0 +1,25 @@
+---
+import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { localePath, type Locale } from '../../i18n/index.ts';
+
+interface Props {
+  nav: { services: string; results: string; about: string; cta: string };
+  site: { name: string };
+  locale: Locale;
+}
+const { nav, site, locale } = Astro.props;
+---
+
+<header class="nav">
+  <a href={localePath('/', locale)} class="nav-logo">
+    {site.name.split(' ')[1] || site.name}<span>.</span>
+  </a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href={localePath('/#servicios', locale)}>{nav.services}</a>
+    <a href={localePath('/#resultados', locale)}>{nav.results}</a>
+    <a href={localePath('/#nosotros', locale)}>{nav.about}</a>
+    <LanguageSwitcher />
+    <a href={localePath('/#contacto', locale)} class="nav-cta">{nav.cta}</a>
+  </nav>
+</header>
+

@@ -1,0 +1,51 @@
+---
+interface Metric {
+  label: string;
+  value: number;
+  suffix: string;
+  description: string;
+}
+interface Props {
+  metrics: Metric[];
+}
+const { metrics } = Astro.props;
+---
+
+<section class="metrics" id="resultados">
+  {metrics.map((m, i) => (
+    <div class:list={['metric-card', 'reveal', { featured: i === 0 }]} style={`transition-delay:${i * 0.1}s`}>
+      <p class="metric-label">{m.label}</p>
+      <span class="metric-num" data-count={m.value} data-suffix={m.suffix}>0{m.suffix}</span>
+      <p class="metric-desc">{m.description}</p>
+      <span class="metric-bg" aria-hidden="true">{i === 0 ? '+' : i === 2 ? '−' : m.value}</span>
+    </div>
+  ))}
+</section>
+
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.metric-card.reveal').forEach(el => observer.observe(el));
+
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target as HTMLElement;
+      const target = parseInt(el.dataset.count || '0');
+      const suffix = el.dataset.suffix || '';
+      const duration = 1800;
+      const start = performance.now();
+      const update = (now: number) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+      counterObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+</script>

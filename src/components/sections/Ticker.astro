@@ -1,0 +1,18 @@
+---
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+const doubled = [...items, ...items];
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    {doubled.map((item) => (
+      <div class="ticker-item">
+        {item} <span class="ticker-sep">✦</span>
+      </div>
+    ))}
+  </div>
+</div>
+

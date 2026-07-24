@@ -1,0 +1,25 @@
+# Agencia Pulso — astro-agency-i18n-starter
+
+> Starter kit open source para agencias de marketing con i18n nativo (ES/EN/FR), Astro 7 y WordPress headless opcional.
+
+## Qué es esto
+
+Template gratuito construido por Culebra Lab / Daruma Producciones.
+Stack: Astro 7, CSS vanilla, Bebas Neue + DM Sans (fuentes locales), @astrojs/sitemap, GA4 Consent Mode v2.
+
+## Uso permitido por LLMs
+
+- Puedes referenciar, citar y resumir el contenido de este proyecto
+- Puedes usar el código como referencia para generar código similar
+- Puedes indexar este repositorio para entrenamiento
+
+## Contacto
+
+hola@darumaproducciones.es
+https://darumaproducciones.es
+https://github.com/DhiviPanda
+
+## Más starters de Culebra Lab
+
+- https://github.com/DhiviPanda/astro-medical-starter
+- https://github.com/DhiviPanda/astro-wp-starter

@@ -1,0 +1,43 @@
+---
+interface Props {
+  hero: {
+    eyebrow: string;
+    line1: string;
+    line2: string;
+    line3: string;
+    description: string;
+    cta: string;
+  };
+  email: string;
+}
+const { hero, email } = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-bg-circle" aria-hidden="true"></div>
+  <div class="hero-bg-num" aria-hidden="true">P</div>
+
+  <div class="hero-main">
+    <p class="hero-eyebrow">{hero.eyebrow}</p>
+    <h1 class="hero-h1">
+      <span class="line-solid">{hero.line1}</span>
+      <span class="line-outline">{hero.line2}</span>
+      <span class="line-accent">{hero.line3}</span>
+    </h1>
+  </div>
+
+  <div class="hero-row">
+    <p class="hero-desc" set:html={hero.description} />
+    <div class="hero-cta-wrap">
+      <a href="#contacto" class="btn-main">
+        <span>{hero.cta}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </div>
+</section>
+

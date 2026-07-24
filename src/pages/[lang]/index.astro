@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSiteContent } from '../../utils/content.ts';
+import { LOCALES, DEFAULT_LOCALE, isValidLocale, type Locale } from '../../i18n/index.ts';
+import Nav from '../../components/layout/Nav.astro';
+import Footer from '../../components/layout/Footer.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Ticker from '../../components/sections/Ticker.astro';
+import Metrics from '../../components/sections/Metrics.astro';
+import Services from '../../components/sections/Services.astro';
+import Manifesto from '../../components/sections/Manifesto.astro';
+import Contact from '../../components/sections/Contact.astro';
+
+export async function getStaticPaths() {
+  return LOCALES
+    .filter(locale => locale !== DEFAULT_LOCALE)
+    .map(locale => ({ params: { lang: locale } }));
+}
+
+const { lang } = Astro.params;
+const locale: Locale = isValidLocale(lang) ? lang : DEFAULT_LOCALE;
+const t = await getSiteContent(locale);
+---
+
+<BaseLayout title={`${t.site.name} — ${t.site.tagline}`} description={t.site.description}>
+  <Nav nav={t.nav} site={t.site} locale={locale} />
+  <main>
+    <Hero hero={t.hero} email={t.site.email} />
+    <Ticker items={t.ticker} />
+    <Metrics metrics={t.metrics} />
+    <Services services={t.services} />
+    <Manifesto manifesto={t.manifesto} />
+    <Contact contact={t.contact} email={t.site.email} />
+  </main>
+  <Footer footer={t.footer} site={t.site} locale={locale} />
+</BaseLayout>
+
+<script>
+  const cursor = document.createElement('div');
+  const ring = document.createElement('div');
+  cursor.style.cssText = 'width:12px;height:12px;background:#F5FF40;border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s;mix-blend-mode:difference;';
+  ring.style.cssText = 'width:40px;height:40px;border:1px solid rgba(245,255,64,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .15s ease-out;';
+  document.body.appendChild(cursor);
+  document.body.appendChild(ring);
+  document.body.style.cursor = 'none';
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+  const animRing = () => { rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animRing); };
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '20px'; cursor.style.height = '20px'; ring.style.width = '60px'; ring.style.height = '60px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '12px'; cursor.style.height = '12px'; ring.style.width = '40px'; ring.style.height = '40px'; });
+  });
+</script>

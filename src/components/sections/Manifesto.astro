@@ -1,0 +1,37 @@
+---
+interface Props {
+  manifesto: {
+    muted1: string;
+    muted2: string;
+    accent: string;
+    strong: string;
+    muted3: string;
+    body: string;
+    cta: string;
+  };
+}
+const { manifesto } = Astro.props;
+---
+
+<section class="manifesto" id="nosotros">
+  <div class="manifesto-bg" aria-hidden="true">P</div>
+  <p class="manifesto-text reveal">
+    <span class="muted" aria-hidden="true">{manifesto.muted1}</span><br />
+    <span class="muted" aria-hidden="true">{manifesto.muted2}</span><br />
+    ES <span class="accent">{manifesto.accent}</span><br />
+    {manifesto.strong}<br />
+    <span class="muted" aria-hidden="true">{manifesto.muted3}</span>
+  </p>
+  <div class="manifesto-sub reveal">
+    <p>{manifesto.body}</p>
+    <a href="#contacto">{manifesto.cta}</a>
+  </div>
+</section>
+
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.manifesto .reveal').forEach(el => obs.observe(el));
+</script>

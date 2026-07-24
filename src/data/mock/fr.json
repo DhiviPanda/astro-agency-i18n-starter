@@ -1,0 +1,102 @@
+{
+  "site": {
+    "name": "Agence Pulso",
+    "tagline": "Le marketing qui fait bouger les marques",
+    "description": "Stratégie, paid media, SEO et contenu pour les entreprises qui veulent vraiment grandir. Sans promesses vides. Avec des résultats mesurables.",
+    "email": "bonjour@agenciapulso.com",
+    "phone": "+34 910 000 000",
+    "address": "Madrid, Espagne"
+  },
+  "nav": {
+    "services": "Services",
+    "results": "Résultats",
+    "about": "À propos",
+    "cta": "On commence →"
+  },
+  "hero": {
+    "eyebrow": "Agence de marketing — Madrid",
+    "line1": "VOTRE MARQUE",
+    "line2": "A BESOIN DE",
+    "line3": "PULSE.",
+    "description": "Stratégie, paid media, SEO et contenu pour les entreprises qui veulent <strong>vraiment grandir.</strong> Sans promesses vides. Avec des résultats mesurables.",
+    "cta": "Voir comment on travaille"
+  },
+  "metrics": [
+    {
+      "label": "ROI moyen — clients actifs",
+      "value": 340,
+      "suffix": "%",
+      "description": "Retour sur investissement moyen de tous nos clients actifs sur l'année écoulée."
+    },
+    {
+      "label": "Marques propulsées",
+      "value": 87,
+      "suffix": "+",
+      "description": "Entreprises qui ont fait confiance à Pulso pour grandir. De startups à grandes sociétés."
+    },
+    {
+      "label": "Réduction coût par lead",
+      "value": 62,
+      "suffix": "%",
+      "description": "Réduction moyenne du CPL dans les campagnes paid media gérées par notre équipe."
+    },
+    {
+      "label": "Ans à prendre le pouls",
+      "value": 8,
+      "suffix": "",
+      "description": "Huit ans à générer des résultats réels pour des marques réelles. Pas de fumée."
+    }
+  ],
+  "services": {
+    "headline1": "CE QU'ON",
+    "headline2": "FAIT",
+    "intro": "On ne touche pas à tout. On maîtrise ce qui compte pour faire grandir votre marque.",
+    "list": [
+      {
+        "name": "STRATÉGIE DE MARQUE",
+        "tags": ["Positionnement", "Identité", "Copywriting"]
+      },
+      {
+        "name": "PAID MEDIA",
+        "tags": ["Google Ads", "Meta Ads", "LinkedIn"]
+      },
+      {
+        "name": "SEO & CONTENU",
+        "tags": ["SEO technique", "Éditorial", "Link building"]
+      },
+      {
+        "name": "ANALYTIQUE & DONNÉES",
+        "tags": ["GA4", "Dashboards", "Attribution"]
+      },
+      {
+        "name": "EMAIL MARKETING",
+        "tags": ["Automatisation", "Segmentation", "A/B testing"]
+      }
+    ]
+  },
+  "manifesto": {
+    "muted1": "LE MARKETING",
+    "muted2": "N'EST PAS DE LA MAGIE.",
+    "accent": "DES DONNÉES,",
+    "strong": "DE LA STRATÉGIE",
+    "muted3": "ET DU TRAVAIL.",
+    "body": "Depuis 8 ans, on prouve que les résultats ne sont pas de la chance. Ils viennent de la compréhension de votre business, vos clients et votre marché.",
+    "cta": "Voir les cas clients →"
+  },
+  "contact": {
+    "line1": "VOTRE MARQUE",
+    "line2": "EST-ELLE PRÊTE",
+    "line3": "À",
+    "line4": "GRANDIR ?",
+    "intro": "La première conversation est gratuite et sans engagement. Dites-nous où vous en êtes et où vous voulez aller.",
+    "cta": "Demander une proposition",
+    "reply_time_label": "Réponse en",
+    "reply_time": "moins de 24h",
+    "location_label": "Basés à",
+    "location": "Madrid, Espagne"
+  },
+  "footer": {
+    "legal": "fait avec obsession"
+  },
+  "ticker": ["Stratégie de marque", "Paid Media", "SEO technique", "Email Marketing", "Analytique & données", "Réseaux sociaux", "Contenu"]
+}

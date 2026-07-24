@@ -1,0 +1,102 @@
+{
+  "site": {
+    "name": "Agencia Pulso",
+    "tagline": "Marketing que mueve marcas",
+    "description": "Estrategia, paid media, SEO y contenido para empresas que quieren crecer de verdad. Sin promesas vacías. Con resultados medibles.",
+    "email": "hola@agenciapulso.com",
+    "phone": "+34 910 000 000",
+    "address": "Madrid, España"
+  },
+  "nav": {
+    "services": "Servicios",
+    "results": "Resultados",
+    "about": "Nosotros",
+    "cta": "Empezamos →"
+  },
+  "hero": {
+    "eyebrow": "Agencia de marketing — Madrid",
+    "line1": "TU MARCA",
+    "line2": "NECESITA",
+    "line3": "LATIR.",
+    "description": "Estrategia, paid media, SEO y contenido para empresas que quieren <strong>crecer de verdad.</strong> Sin promesas vacías. Con resultados medibles.",
+    "cta": "Ver cómo trabajamos"
+  },
+  "metrics": [
+    {
+      "label": "ROI medio — clientes activos",
+      "value": 340,
+      "suffix": "%",
+      "description": "Retorno sobre inversión medio de todos nuestros clientes activos en el último año."
+    },
+    {
+      "label": "Marcas impulsadas",
+      "value": 87,
+      "suffix": "+",
+      "description": "Empresas que han confiado en Pulso para crecer. De startups a corporaciones."
+    },
+    {
+      "label": "Reducción coste por lead",
+      "value": 62,
+      "suffix": "%",
+      "description": "Reducción media del CPL en campañas de paid media gestionadas por nuestro equipo."
+    },
+    {
+      "label": "Años tomando el pulso",
+      "value": 8,
+      "suffix": "",
+      "description": "Ocho años generando resultados reales para marcas reales. Ni uno de humo."
+    }
+  ],
+  "services": {
+    "headline1": "LO QUE",
+    "headline2": "HACEMOS",
+    "intro": "No tocamos todo. Dominamos lo que importa para que tu marca crezca.",
+    "list": [
+      {
+        "name": "ESTRATEGIA DE MARCA",
+        "tags": ["Posicionamiento", "Identidad", "Copywriting"]
+      },
+      {
+        "name": "PAID MEDIA",
+        "tags": ["Google Ads", "Meta Ads", "LinkedIn"]
+      },
+      {
+        "name": "SEO & CONTENIDOS",
+        "tags": ["SEO técnico", "Editorial", "Link building"]
+      },
+      {
+        "name": "ANALÍTICA & DATOS",
+        "tags": ["GA4", "Dashboards", "Atribución"]
+      },
+      {
+        "name": "EMAIL MARKETING",
+        "tags": ["Automatización", "Segmentación", "A/B testing"]
+      }
+    ]
+  },
+  "manifesto": {
+    "muted1": "EL MARKETING NO ES",
+    "muted2": "MAGIA.",
+    "accent": "DATOS,",
+    "strong": "ESTRATEGIA",
+    "muted3": "Y TRABAJO.",
+    "body": "Llevamos 8 años demostrando que los resultados no son suerte. Son el producto de entender tu negocio, tu cliente y tu mercado mejor que nadie.",
+    "cta": "Ver casos de éxito →"
+  },
+  "contact": {
+    "line1": "¿TU MARCA",
+    "line2": "ESTÁ LISTA",
+    "line3": "PARA",
+    "line4": "CRECER?",
+    "intro": "La primera conversación es gratis y sin compromiso. Cuéntanos dónde estás y dónde quieres llegar.",
+    "cta": "Solicitar propuesta",
+    "reply_time_label": "Respuesta en",
+    "reply_time": "menos de 24h",
+    "location_label": "Basados en",
+    "location": "Madrid, España"
+  },
+  "footer": {
+    "legal": "hecho con obsesión"
+  },
+  "ticker": ["Estrategia de marca", "Paid Media", "SEO técnico", "Email Marketing", "Analítica & datos", "Redes sociales", "Contenidos"]
+}

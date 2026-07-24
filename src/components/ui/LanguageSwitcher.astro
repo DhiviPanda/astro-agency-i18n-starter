@@ -1,0 +1,21 @@
+---
+import { getLocaleFromUrl, getAlternateUrls, type Locale } from '../../i18n/index.ts';
+
+const locale = getLocaleFromUrl(Astro.url);
+const alternates = getAlternateUrls(Astro.url.pathname, locale);
+const labels: Record<Locale, string> = { es: 'ES', en: 'EN', fr: 'FR' };
+---
+
+<nav class="lang-switcher" aria-label="Cambiar idioma">
+  {alternates.map(({ locale: l, url, isCurrent }) => (
+    <a
+      href={url}
+      class:list={['lang-item', { active: isCurrent }]}
+      aria-current={isCurrent ? 'true' : undefined}
+      hreflang={l}
+    >
+      {labels[l as Locale]}
+    </a>
+  ))}
+</nav>
+
